@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>__SITE_NAME__</title>
+  <meta name="description" content="记录每天做了什么、遇到什么问题、想到些什么。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23334155'/%3E%3Cpath d='M10 11h12M10 16h12M10 21h7' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --ink: #1f2430;
+      --ink-2: #3d4451;
+      --muted: #8b929e;
+      --line: #e6e4de;
+      --bg: #fbfaf7;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+      font-size: 15px;
+      line-height: 1.85;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+    /* 顶部 */
+    .site-head { padding: 56px 0 28px; border-bottom: 1px solid var(--line); }
+    .brand {
+      display: inline-block;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .tagline { margin: 8px 0 0; color: var(--muted); font-size: 13.5px; }
+
+    /* 日志 */
+    main { padding: 8px 0 40px; }
+    .entry { padding: 34px 0 30px; border-bottom: 1px solid var(--line); }
+    .entry:last-of-type { border-bottom: 0; }
+    .entry time {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.3px;
+    }
+    .entry h2 {
+      margin: 6px 0 12px;
+      font-size: 18px;
+      font-weight: 650;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .entry p { margin: 0 0 12px; color: var(--ink-2); }
+    .entry p:last-child { margin-bottom: 0; }
+
+    /* 关于 */
+    .about { margin-top: 44px; padding: 24px 26px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+    .about h2 { margin: 0 0 10px; font-size: 15px; font-weight: 650; }
+    .about p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+
+    /* 页脚 */
+    /* 备案号要求挂在「主页底部中央位置」（信息产业部令第33号 第十三条），所以页脚整体居中 */
+    .site-foot { padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
+    .site-foot .row { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: center; text-align: center; }
+    .site-foot a { color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent; }
+    .site-foot a:hover { color: var(--ink-2); border-bottom-color: var(--line); }
+
+    @media (max-width: 560px) {
+      .wrap { padding: 0 18px; }
+      .site-head { padding: 38px 0 22px; }
+      .brand { font-size: 22px; }
+      .entry { padding: 28px 0 24px; }
+      .entry h2 { font-size: 17px; }
+      .about { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="/">__SITE_NAME__</a>
+      <p class="tagline">记录每天做了什么、遇到什么问题、想到些什么。</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="entry">
+      <time datetime="2026-11-06">2026 年 11 月 6 日</time>
+      <h2>把会议纪要整理成了模板</h2>
+      <p>这周的会开得比较散，散会之后发现大家记的东西完全不一样。我干脆把最近几次的纪要翻出来，抽了一个统一的结构：先写结论，再写分歧，最后写待办和负责人。</p>
+      <p>试了两天，最大的好处不是好看，是写的时候被迫想清楚「这次会到底定了什么」。以前习惯按发言顺序记，记完自己都看不出重点。</p>
+      <p>模板放在常用的那个文件夹里，文件名带日期，找起来方便。</p>
+    </article>
+
+    <article class="entry">
+      <time datetime="2026-11-03">2026 年 11 月 3 日</time>
+      <h2>重新定了一套文件命名规则</h2>
+      <p>翻旧文件的时候被自己的命名恶心到了：有「最终版」，有「最终版2」，还有「最终版-真的最终」。</p>
+      <p>现在的规则很简单：日期_主题_版本号，中间不空格，不用中文括号。版本号只用两位数，改一次加一。</p>
+      <p>顺手把近半年的文件批量改了一遍。改完搜索命中率高了不少，至少不会再打开三个同名文件对比哪个是新的。</p>
+    </article>
+
+    <article class="entry">
+      <time datetime="2026-10-28">2026 年 10 月 28 日</time>
+      <h2>先做出来，再做好</h2>
+      <p>有个任务拖了快两周，一直觉得「还没想清楚，不好动手」。后来逼自己先写了个很粗糙的版本，半小时就出来了。</p>
+      <p>拿着粗糙版和别人对了一遍，发现我纠结最久的那个细节，其实没人在意；真正需要改的是另外两处，之前完全没想到。</p>
+      <p>结论：想不清楚的时候，先做一个能看的版本，比继续想有用。</p>
+    </article>
+
+    <article class="entry">
+      <time datetime="2026-10-20">2026 年 10 月 20 日</time>
+      <h2>给常用操作写了个小工具</h2>
+      <p>每天都要重复做同一组操作，大概七八步，每次两分钟。算下来一个月也要好几个小时。</p>
+      <p>花了一个下午写了个脚本，把这几步串起来。写完发现中间有两个步骤其实是多余的，以前一直照着老流程做，没人想过为什么。</p>
+      <p>工具本身不难，难的是先意识到「这件事值得自动化」。</p>
+    </article>
+
+    <article class="entry">
+      <time datetime="2026-10-12">2026 年 10 月 12 日</time>
+      <h2>复盘：排期为什么总是偏乐观</h2>
+      <p>这个月的排期又超了三天。回头看，问题不在执行，在估的时候只算了「顺利情况」。</p>
+      <p>现在改成三段估：顺利要多久、可能卡在哪、卡住了要多久。加起来才是承诺的时间。</p>
+      <p>另外发现自己有个习惯：把「等待别人回复」的时间当成零。以后这部分单独留出来。</p>
+    </article>
+
+    <article class="entry">
+      <time datetime="2026-09-30">2026 年 9 月 30 日</time>
+      <h2>九月小结</h2>
+      <p>这个月做了三件事：把上半年的资料归档、把重复操作工具化、把每周复盘固定下来。</p>
+      <p>没做成的：想读的两本书只翻了一半；计划的晨间写作坚持了十天。</p>
+      <p>下个月不打算加新目标，先把这三件已经启动的事做扎实。</p>
+    </article>
+
+    <article class="entry">
+      <time datetime="2026-09-18">2026 年 9 月 18 日</time>
+      <h2>怎么把一份长文档拆成能执行的小任务</h2>
+      <p>拿到一份四十多页的材料，第一反应是不知道从哪下手。</p>
+      <p>试了个办法：先只读标题，把每一节用一句话概括；再把每句话改写成动词开头的动作；最后按依赖关系排个序。</p>
+      <p>拆完发现真正要动手的只有十一项，剩下的都是背景说明。心理压力小了一大半。</p>
+    </article>
+
+    <article class="entry">
+      <time datetime="2026-09-05">2026 年 9 月 5 日</time>
+      <h2>换了一种记录方式</h2>
+      <p>以前记东西是「想到什么写什么」，回头基本不看。</p>
+      <p>现在分两栏：左边写事实（今天发生了什么），右边写判断（我怎么看这件事）。写完不回头改，只在周末翻一遍。</p>
+      <p>翻的时候会发现，当时觉得很大的事，一周后已经不重要了；当时没在意的细节，反而反复出现。</p>
+    </article>
+
+    <section class="about">
+      <h2>关于</h2>
+      <p>这里记录每天的工作内容、遇到的问题和一些不成熟的想法。写得比较随意，主要是给自己看，顺便留个存档。</p>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap row">
+      <span>© 2026 __SITE_NAME__</span>
+      <!-- 备案号由服务端注入（默认已内置真实备案号，
+           要换号改 server.js 的 ICP_NUMBER 或用环境变量覆盖），
+           会自动补上「·」分隔和指向 beian.miit.gov.cn 的链接，不用改这个文件 -->
+      __ICP__
+    </div>
+  </footer>
+
+  <script>
+    // 旧书签兼容：带 hash 的地址（如 /#/scripts）转到业务系统入口。
+    // 正常访问首页不带 hash，不受影响。
+    if (location.hash && location.hash.length > 1) {
+      location.replace(__CONSOLE_PATH_JSON__ + location.hash);
+    }
+  </script>
+</body>
+</html>
