@@ -26,15 +26,6 @@ node server.js     # 或 npm start
 
 首页带 hash 的旧书签（如 `/#/scripts`）会自动转到 `/console#/scripts`，老链接不用改。
 
-**可配置项：**
-
-| 环境变量 | 默认 | 说明 |
-| --- | --- | --- |
-| `LANDING_SITE_NAME` | `工作日志` | 首页站点名。**必须与备案时填的「网站名称」一致** |
-| `ICP_NUMBER` | `赣ICP备2026029846号-1` | 页脚备案号。**已内置真实号，不用配**；换主体 / 换网站序号时才用环境变量覆盖 |
-| `CONSOLE_PATH` | `console` | 业务系统入口路径，可改成一段不易猜的字符串 |
-| `CONSOLE_USER` / `CONSOLE_PASS` | 空 | 给业务系统入口加 HTTP Basic 口令（只影响 `/console`）；不设则不启用 |
-
 ### 演示账号
 
 | 角色 | 账号 | 密码 |
