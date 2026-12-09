@@ -1,0 +1,23 @@
+services:
+  script-hub:
+    build: .
+    image: script-hub:latest
+    container_name: script-hub
+    restart: unless-stopped
+    ports:
+      # 只绑定本机，由宿主机 Nginx 转发；如需直接暴露可改成 "5178:5178"
+      - "127.0.0.1:5178:5178"
+    environment:
+      NODE_ENV: production
+      PORT: 5178
+      HOST: 0.0.0.0
+    volumes:
+      - script-hub-data:/app/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  script-hub-data:

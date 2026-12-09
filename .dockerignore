@@ -1,0 +1,9 @@
+node_modules
+data
+shots
+.git
+.gitignore
+*.log
+deploy
+tools/e2e.js
+tools/shots.js
