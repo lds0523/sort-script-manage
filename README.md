@@ -14,9 +14,6 @@ node server.js     # 或 npm start
 
 > 为什么分两个入口：个人 ICP 备案要求网站内容不涉及企业 / 团体 / 经营性质，后台管理系统直接放首页会被驳回。详见下文「站点入口与备案」。
 
-### 站点入口与备案
-
-`/` 是**个人工作日志页**（纯静态，`public/landing.html`），业务系统在 **`/console`**。
 
 | 路径 | 内容 |
 | --- | --- |
@@ -37,19 +34,6 @@ node server.js     # 或 npm start
 | `ICP_NUMBER` | `赣ICP备2026029846号-1` | 页脚备案号。**已内置真实号，不用配**；换主体 / 换网站序号时才用环境变量覆盖 |
 | `CONSOLE_PATH` | `console` | 业务系统入口路径，可改成一段不易猜的字符串 |
 | `CONSOLE_USER` / `CONSOLE_PASS` | 空 | 给业务系统入口加 HTTP Basic 口令（只影响 `/console`）；不设则不启用 |
-
-```bash
-# 例：换站点名 + 改入口路径 + 加口令
-LANDING_SITE_NAME=我的笔记 CONSOLE_PATH=work CONSOLE_USER=mozi CONSOLE_PASS=xxx node server.js
-```
-
-**备案号悬挂（已就绪）**：首页 `/` 与业务系统 `/console` 的页脚都会显示备案号，并链接到工信部查询页 `https://beian.miit.gov.cn/`（新窗口打开）。
-
-- 号写在 `server.js` 的 `ICP_NUMBER` 默认值里，覆盖安装 / 重启即生效，**不需要额外配环境变量**；
-- 页脚片段由 `icpFooterHtml()` 统一生成，`·` 分隔符和链接都自动带上；把 `ICP_NUMBER` 置空就只剩版权行；
-- `public/index.html` 里有**两处** `__ICP__`（登录页 + 主界面页脚），服务端是**全局替换**，漏一处就会把占位符原样漏到页面上（`tools/test-landing.js` 有专门断言盯着）。
-
-> ⚠️ 备案通过后如果把首页换回业务系统，属于「备案信息与实际内容不符」，抽查 / 年检会被注销备案。这套系统本质是企业经营管理系统（多账号、审稿、售出），个人备案长期承载它不合规——要么走企业备案，要么让它只对内网 / IP 白名单开放。
 
 ### 演示账号
 
